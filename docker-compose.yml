@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: jvts-postgres
+    environment:
+      POSTGRES_DB: jvts
+      POSTGRES_USER: jvts
+      POSTGRES_PASSWORD: jvts
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jvts -d jvts"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend-java:
+    build:
+      context: ./backend-java
+    container_name: jvts-backend-java
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: jvts
+      DB_USER: jvts
+      DB_PASSWORD: jvts
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  go-service:
+    build:
+      context: ./go-service
+    container_name: jvts-go-service
+    environment:
+      PORT: 8081
+      BOOKING_API_BASE_URL: http://backend-java:8080
+      REQUEST_TIMEOUT_MS: 1500
+    ports:
+      - "8081:8081"
+    depends_on:
+      - backend-java
+
+  frontend-angular:
+    build:
+      context: ./frontend-angular
+    container_name: jvts-frontend-angular
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend-java
+      - go-service
+
+volumes:
+  postgres_data:

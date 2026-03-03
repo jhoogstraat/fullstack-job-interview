@@ -1,0 +1,22 @@
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Node
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Java
+**/target/
+
+# Go
+**/bin/
+
+# Logs/env
+*.log
+.env
+
+# Local caches
+.cache/

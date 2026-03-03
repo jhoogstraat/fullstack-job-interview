@@ -1,0 +1,46 @@
+<main class="layout">
+  <header class="hero">
+    <h1>{{ title }}</h1>
+    <p>Angular + Spring + Go + PostgreSQL + DevOps baseline</p>
+  </header>
+
+  @if (loading()) {
+    <section class="card">Loading data...</section>
+  } @else if (error()) {
+    <section class="card error">{{ error() }}</section>
+  } @else {
+    <section class="card">
+      <h2>Bookings (Spring API)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Passenger</th>
+            <th>Route</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (booking of bookings(); track booking.bookingCode) {
+            <tr>
+              <td>{{ booking.bookingCode }}</td>
+              <td>{{ booking.passengerName }}</td>
+              <td>{{ booking.origin }} → {{ booking.destination }}</td>
+              <td>{{ booking.status }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    @if (loyaltyScore(); as score) {
+      <section class="card loyalty">
+        <h2>Loyalty Priority (Go API)</h2>
+        <p><strong>Booking:</strong> {{ score.bookingCode }}</p>
+        <p><strong>Priority:</strong> {{ score.priority }}</p>
+        <p><strong>Reason:</strong> {{ score.reason }}</p>
+        <p><strong>Bonus Miles:</strong> {{ score.bonusMiles }}</p>
+      </section>
+    }
+  }
+</main>
