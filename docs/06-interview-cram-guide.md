@@ -4,6 +4,16 @@
 
 "This repo is a minimal full-stack airline-style platform. Spring Boot owns booking data in PostgreSQL, a Go service consumes booking data to calculate loyalty priority, and Angular combines both APIs in one dashboard. The system is containerized with Docker Compose and validated by GitHub Actions CI jobs for Java, Go, and Angular."
 
+If you skipped earlier chapters, read this first:
+
+1. [Architecture Patterns and Principles](./08-architecture-patterns-principles.md)
+2. [Spring + PostgreSQL](./02-backend-spring-postgres.md)
+3. [Go Microservice](./03-go-microservice.md)
+4. [Angular + TypeScript](./04-angular-frontend.md)
+5. [Angular Dependency Injection](./07-angular-di.md)
+6. [Clean Code Principles in This Repo](./09-clean-code-principles-in-this-repo.md)
+7. [Docker + CI/CD](./05-devops-docker-ci.md)
+
 ## Core concepts you should be ready to explain
 
 1. `Layered backend design`

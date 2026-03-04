@@ -6,9 +6,12 @@ This frontend is intentionally small but shows core interview topics:
 
 - typed API integration (`models.ts`)
 - service abstraction (`api.service.ts`)
+- dependency injection (`app.config.ts`, `api.service.ts`, `app.ts`)
 - component state management (`signal`)
 - async composition (`forkJoin`, `catchError`)
 - template control flow (`@if`, `@for`)
+
+If Angular DI is still new, read [07 - Angular Dependency Injection](./07-angular-di.md) directly after this page.
 
 ## How data is loaded
 
