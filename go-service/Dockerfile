@@ -1,4 +1,4 @@
-FROM golang:1.26-alpine AS build
+FROM golang:1.26 AS build
 WORKDIR /workspace
 COPY go.mod ./
 RUN go mod download
